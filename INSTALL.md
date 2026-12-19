@@ -2,7 +2,7 @@
 
 This guide explains how to install the skills from
 [`CoreMedia/coremedia-agent-plugins`](https://github.com/CoreMedia/coremedia-agent-plugins)
-into **Claude Code**, **GitHub Copilot**, and **OpenAI Codex**.
+into **Claude Code**, **GitHub Copilot**, **OpenAI Codex**, and **OpenCode**
 
 The repository is published as a plugin marketplace named `coremedia-agent-plugins`
 (`.claude-plugin/marketplace.json`) containing one plugin, `coremedia-blueprint`.
@@ -92,3 +92,17 @@ copilot plugin uninstall coremedia-blueprint
 ```
 
 ---
+
+## 3. OpenCode
+
+According to [this source](https://opencode.ai/de/docs/skills/), OpenCode still
+relies on manual copying the desired SKILL.md files and additional material
+into its configuration folder. Like in
+
+```
+mkdir -p ~/.config/opencode/skills/cm-blueprint-apps
+cp -rdp skills/apps/* ~/.config/opencode/skills/cm-blueprint-apps
+```
+
+To compensate for the lack of tooling, a small script
+`update-global-opencode-skills.sh` was added to this workspace.
